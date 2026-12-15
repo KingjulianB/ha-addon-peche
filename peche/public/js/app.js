@@ -34,7 +34,7 @@
     const dd = t.depart_date || t.date, ad = t.arrivee_date || t.date;
     const dur = t.duree_jours || 1;
     if (dd === ad) {
-      return `${frDate(ad)}${t.depart ? " · " + esc(t.depart) : ""}${t.retour ? "–" + esc(t.retour) : ""}`;
+      return `${frDate(ad)}${t.depart ? " · " + esc(t.depart) : ""}${t.retour ? "-" + esc(t.retour) : ""}`;
     }
     return `${frDate(dd)}${t.depart ? " " + esc(t.depart) : ""} → ${frDate(ad)}${t.retour ? " " + esc(t.retour) : ""} · ${dur} j en mer`;
   }
@@ -129,7 +129,7 @@
       okBox.hidden = false;
       if (r.lien_reinitialisation) {
         // Mode sans SMTP : on donne le lien directement
-        okBox.innerHTML = `Réinitialisation (envoi email non configuré) — ouvrez ce lien pour choisir un nouveau mot de passe :<br><a href="${esc(r.lien_reinitialisation)}" style="color:var(--lagoon);word-break:break-all">${esc(r.lien_reinitialisation)}</a>`;
+        okBox.innerHTML = `Réinitialisation (envoi email non configuré) - ouvrez ce lien pour choisir un nouveau mot de passe :<br><a href="${esc(r.lien_reinitialisation)}" style="color:var(--lagoon);word-break:break-all">${esc(r.lien_reinitialisation)}</a>`;
       } else {
         okBox.textContent = "Si un compte existe avec cet email, un lien de réinitialisation vient d'être envoyé.";
       }
@@ -216,7 +216,7 @@
         okBox.innerHTML = `Entreprise créée ✓<br>Un email de vérification a été envoyé à <b>${esc(email)}</b>. Ouvrez-le pour activer votre compte, puis connectez-vous.`;
       } else {
         // Mode sans SMTP : on donne le lien de vérification directement
-        okBox.innerHTML = `Entreprise créée ✓<br>Vérification (envoi email non configuré) — ouvrez ce lien pour activer votre compte :<br><a href="${esc(r.lien_verification)}" style="color:var(--lagoon);word-break:break-all">${esc(r.lien_verification)}</a>`;
+        okBox.innerHTML = `Entreprise créée ✓<br>Vérification (envoi email non configuré) - ouvrez ce lien pour activer votre compte :<br><a href="${esc(r.lien_verification)}" style="color:var(--lagoon);word-break:break-all">${esc(r.lien_verification)}</a>`;
       }
       btn.textContent = "Créer mon entreprise"; btn.disabled = false;
     } catch (e) {
@@ -301,7 +301,7 @@
   })();
 
   function renderHead() {
-    el("hBoat").textContent = `Pirogue ${state.settings.boat_id || "—"} · Port‑Gentil`;
+    el("hBoat").textContent = `Pirogue ${state.settings.boat_id || "-"} · Port‑Gentil`;
     const d = new Date();
     const oneJan = new Date(d.getFullYear(), 0, 1);
     const wk = Math.ceil((((d - oneJan) / 86400000) + oneJan.getDay() + 1) / 7);
@@ -381,7 +381,7 @@
             <div class="hero-body">
               <div>
                 <div class="fr big num">${kg1(tripKg(last))}<small class="fr">kg</small></div>
-                <p class="muted" style="font-size:13px;margin:10px 0 0">${esc(last.zone || "—")}${last.crew && last.crew.length ? " · " + last.crew.map(esc).join(", ") : ""}</p>
+                <p class="muted" style="font-size:13px;margin:10px 0 0">${esc(last.zone || "-")}${last.crew && last.crew.length ? " · " + last.crew.map(esc).join(", ") : ""}</p>
               </div>
               <div class="figs">
                 <div class="fig"><div class="v num">${fcfa(tripCA(last))}<small>FCFA</small></div><div class="l">Valeur</div></div>
@@ -423,7 +423,7 @@
               <div style="display:flex;justify-content:space-between;align-items:baseline">
                 <span class="t">Sortie non déclarée</span><span class="when num">${frDate(a.date)}</span>
               </div>
-              <p>La balise a relevé <span class="num" style="color:var(--ink)">${kg1(a.dist_km)} km</span> parcourus${a.depart ? " (" + esc(a.depart) + (a.retour ? "–" + esc(a.retour) : "") + ")" : ""} sans capture consignée. À vérifier auprès de l'équipage.</p>
+              <p>La balise a relevé <span class="num" style="color:var(--ink)">${kg1(a.dist_km)} km</span> parcourus${a.depart ? " (" + esc(a.depart) + (a.retour ? "-" + esc(a.retour) : "") + ")" : ""} sans capture consignée. À vérifier auprès de l'équipage.</p>
             </div>`).join("")}
 
           <div class="stat-hd stat">
@@ -470,7 +470,7 @@
       <button class="trip-btn" data-id="${t.id}">
         <span class="fr d num">${frDate(t.arrivee_date || t.date)}${multi ? `<br><span style="font-size:10px;color:var(--ink-faint)">${t.duree_jours} j</span>` : ""}</span>
         <span class="fr k num">${kg1(tripKg(t))}<small> kg</small></span>
-        <span class="z">${esc(t.zone || "—")}</span>
+        <span class="z">${esc(t.zone || "-")}</span>
         <span class="ca num">${fcfa(tripCA(t))} FCFA</span>
         <span class="chev ${open ? "open" : ""}">›</span>
       </button>
@@ -629,10 +629,10 @@
     v.innerHTML = `
       <div class="map-wrap">
         <div class="kpis">
-          <div class="kpi"><div class="fr v num">${tr ? kg1(dist) : "–"}<small>km</small></div><div class="l">Distance</div></div>
-          <div class="kpi"><div class="fr v num">${tr ? fcfa(fuelForHours(dur, dist)) : "–"}<small>FCFA</small></div><div class="l">Carburant estimé</div></div>
-          <div class="kpi"><div class="fr v num">${tr && dur ? kg1(dur) : "–"}<small>h</small></div><div class="l">Durée en mer</div></div>
-          <div class="kpi"><div class="fr v num">${tr ? tr.points.length : "–"}</div><div class="l">Points GPS</div></div>
+          <div class="kpi"><div class="fr v num">${tr ? kg1(dist) : "-"}<small>km</small></div><div class="l">Distance</div></div>
+          <div class="kpi"><div class="fr v num">${tr ? fcfa(fuelForHours(dur, dist)) : "-"}<small>FCFA</small></div><div class="l">Carburant estimé</div></div>
+          <div class="kpi"><div class="fr v num">${tr && dur ? kg1(dur) : "-"}<small>h</small></div><div class="l">Durée en mer</div></div>
+          <div class="kpi"><div class="fr v num">${tr ? tr.points.length : "-"}</div><div class="l">Points GPS</div></div>
         </div>
         <div id="map" style="height:440px;border-radius:var(--radius-sm);border:1px solid var(--line)"></div>
         <div class="legend">
@@ -759,7 +759,7 @@
       if (!decl.length) {
         if (tr.validated) {
           // alerte déjà vérifiée : trace gardée, affichée comme traitée
-          return `<div class="info-badge">✓ ${frDate(tr.date)} — sortie détectée (${kg1(tr.dist_km)} km) non déclarée, <b>vérifiée (RAS)</b>.</div>`;
+          return `<div class="info-badge">✓ ${frDate(tr.date)} - sortie détectée (${kg1(tr.dist_km)} km) non déclarée, <b>vérifiée (RAS)</b>.</div>`;
         }
         alerts++;
         return `<div class="alert"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="t">Sortie détectée non déclarée</span><span class="when num">${frDate(tr.date)}</span></div>
@@ -770,10 +770,10 @@
           </div></div>`;
       }
       const k = decl.reduce((s, t) => s + tripKg(t), 0);
-      return `<div class="ok-badge">✓ ${frDate(tr.date)} — trace VMS (${kg1(tr.dist_km)} km) et déclaration (${kg1(k)} kg) concordent.</div>`;
+      return `<div class="ok-badge">✓ ${frDate(tr.date)} - trace VMS (${kg1(tr.dist_km)} km) et déclaration (${kg1(k)} kg) concordent.</div>`;
     });
     const declOnly = trips.filter((t) => !trackDays[t.date]).map((t) =>
-      `<div class="info-badge">${frDate(t.date)} — sortie déclarée (${kg1(tripKg(t))} kg) sans trace VMS chargée. Importez la trace pour confirmer.</div>`);
+      `<div class="info-badge">${frDate(t.date)} - sortie déclarée (${kg1(tripKg(t))} kg) sans trace VMS chargée. Importez la trace pour confirmer.</div>`);
 
     v.innerHTML = `
       <div class="recon">
@@ -819,7 +819,7 @@
     exps.forEach((e) => { byType[e.type] = (byType[e.type] || 0) + e.amount; });
     // options de sorties pour le lien
     const tripOpts = state.trips.map((t) =>
-      `<option value="${t.id}">${frDate(t.date)} — ${esc(t.zone || "sortie")} (${kg1(tripKg(t))} kg)</option>`).join("");
+      `<option value="${t.id}">${frDate(t.date)} - ${esc(t.zone || "sortie")} (${kg1(tripKg(t))} kg)</option>`).join("");
 
     v.innerHTML = `
       <div class="form" style="max-width:640px">
@@ -841,8 +841,8 @@
             <div><label>Montant (FCFA)</label><input type="number" id="d-amount" inputmode="numeric" step="100" placeholder="ex : 15000"></div>
           </div>
           <label>Description (optionnel)</label><input type="text" id="d-label" placeholder="ex : 30 L essence">
-          <label>Relier à une sortie (optionnel — pour la marge nette)</label>
-          <select id="d-trip"><option value="">— Dépense générale (non liée) —</option>${tripOpts}</select>
+          <label>Relier à une sortie (optionnel - pour la marge nette)</label>
+          <select id="d-trip"><option value="">- Dépense générale (non liée) -</option>${tripOpts}</select>
           <button class="btn" id="d-add">Ajouter la dépense</button>
         </div>
 
@@ -1016,7 +1016,7 @@
 
         <div class="card">
           <label>Titre de la panne</label>
-          <input type="text" id="p-titre" placeholder="ex : Moteur hors-bord — démarrage">
+          <input type="text" id="p-titre" placeholder="ex : Moteur hors-bord - démarrage">
           <div class="two">
             <div><label>Date</label><input type="date" id="p-date" value="${todayISO()}"></div>
             <div><label>Coût réparation (FCFA)</label><input type="number" id="p-cout" inputmode="numeric" step="500" placeholder="ex : 45000"></div>
@@ -1191,7 +1191,7 @@
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
         ${!verifie ? `<button class="btn ghost small" data-verifier="${e.id}">Vérifier le compte</button>` : ""}
         ${e.admin_superadmin
-          ? '<span class="muted" style="font-size:12px">Compte administrateur principal — ne peut pas être suspendu</span>'
+          ? '<span class="muted" style="font-size:12px">Compte administrateur principal - ne peut pas être suspendu</span>'
           : (suspendu
             ? `<button class="btn ghost small" data-activer="${e.id}">Réactiver</button>`
             : `<button class="btn ghost small" data-suspend="${e.id}" style="color:var(--signal);border-color:var(--signal)">Suspendre</button>`)}
@@ -1203,7 +1203,7 @@
 
   // Config NEMO par pirogue (super-admin uniquement) : chaque pirogue d'une
   // entreprise peut avoir sa propre balise. La clé API n'est jamais renvoyée
-  // par le serveur (nemo_api_key_set: bool) — un champ vide au moment
+  // par le serveur (nemo_api_key_set: bool) - un champ vide au moment
   // d'enregistrer signifie "garder la clé déjà en place".
   function nemoPanel(pirogues) {
     if (!pirogues.length) {
@@ -1331,7 +1331,7 @@
           <div><label>Heure de débarquement</label><input type="time" id="s-ret"></div>
         </div>
         <div class="hint" id="s-duree" style="margin-top:4px"></div>
-        <label>Zone de pêche</label><input type="text" id="s-zone" placeholder="ex : Cap Lopez – SO">
+        <label>Zone de pêche</label><input type="text" id="s-zone" placeholder="ex : Cap Lopez - SO">
         <input type="hidden" id="s-date">
         <label>Pêcheurs à bord</label>
         <div id="s-crew">${crew.map((n, i) => `<div class="check"><input type="checkbox" id="cw${i}" checked data-n="${esc(n)}"><label for="cw${i}">${esc(n)}</label></div>`).join("")}</div>
@@ -1430,7 +1430,7 @@
     try { photos = await API.telegramPendingPhotos(); } catch { return; }
     if (!box.isConnected || !photos.length) return; // vue changée entre-temps, ou rien à montrer
     box.innerHTML = `
-      <p class="hint" style="margin:0 0 8px">Photos reçues via Telegram — touchez-en une pour l'utiliser :</p>
+      <p class="hint" style="margin:0 0 8px">Photos reçues via Telegram - touchez-en une pour l'utiliser :</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
         ${photos.map((p) => `<img data-id="${p.id}" src="${API.photoUrl(p.photo_ref)}" loading="lazy"
           style="width:72px;height:72px;object-fit:cover;border-radius:var(--radius-sm);border:2px solid transparent;cursor:pointer">`).join("")}
@@ -1497,7 +1497,7 @@
   }
   // Identification automatique (bêta) : propose une espèce + un poids
   // TYPIQUE (pas mesuré sur la photo, voir ml/README.md) que le pêcheur
-  // reste libre de corriger avant d'enregistrer — jamais posé comme acquis.
+  // reste libre de corriger avant d'enregistrer - jamais posé comme acquis.
   async function identifyCatchPhoto() {
     if (!pendingPhoto) return;
     const box = el("s-identify-result");
@@ -1511,7 +1511,7 @@
       box.innerHTML = `
         <div class="info-badge">
           Espèce détectée : <b>${esc(r.especeFr || r.espece)}</b> (confiance ${pct}%)
-          ${r.poidsEstimeKg != null ? ` — poids typique estimé : <b>${r.poidsEstimeKg} kg</b> par poisson (à ajuster selon la quantité)` : ""}
+          ${r.poidsEstimeKg != null ? ` - poids typique estimé : <b>${r.poidsEstimeKg} kg</b> par poisson (à ajuster selon la quantité)` : ""}
           <br><button class="btn ghost small" id="s-identify-use" style="margin-top:6px">Utiliser cette estimation</button>
         </div>`;
       el("s-identify-use").addEventListener("click", () => {
@@ -1520,7 +1520,7 @@
           row.querySelector('[data-f="esp"]').value = r.especeFr || r.espece;
           if (r.poidsEstimeKg != null) row.querySelector('[data-f="kg"]').value = r.poidsEstimeKg;
         }
-        toast("Estimation appliquée — vérifiez avant d'enregistrer");
+        toast("Estimation appliquée - vérifiez avant d'enregistrer");
       });
     } catch (e) {
       box.innerHTML = `<span class="hint">${esc(e.message)}</span>`;
@@ -1582,7 +1582,7 @@
           <div><label>Consommation</label><input id="r-conso" type="number" step="0.5" value="${esc(s.fuel_conso || "7")}"></div>
           <div><label>Prix du carburant du jour (FCFA/L)</label><input id="r-prix" type="number" step="10" value="${esc(s.fuel_prix || "700")}"></div>
         </div>
-        <p class="hint">Consommation : valeur par défaut 7 L/h (hors-bord de pirogue), à ajuster. Prix du carburant : au Gabon le prix est fixé par l'État et change rarement — mettez ici le prix officiel en vigueur, il sera utilisé partout dans l'appli.</p>
+        <p class="hint">Consommation : valeur par défaut 7 L/h (hors-bord de pirogue), à ajuster. Prix du carburant : au Gabon le prix est fixé par l'État et change rarement - mettez ici le prix officiel en vigueur, il sera utilisé partout dans l'appli.</p>
 
         <div class="divider"></div>
         <label>Zone de pêche (centre)</label>
@@ -1597,7 +1597,7 @@
 
         <div class="divider"></div>
         <label>Alerte "pirogue proche du débarquement"</label>
-        <p class="hint">Nécessite la balise NEMO (voir onglet Carte) — envoie un email dès qu'une pirogue entre dans ce rayon autour du centre de la zone de pêche ci-dessus.</p>
+        <p class="hint">Nécessite la balise NEMO (voir onglet Carte) - envoie un email dès qu'une pirogue entre dans ce rayon autour du centre de la zone de pêche ci-dessus.</p>
         <div class="two">
           <div><label>Rayon d'alerte (km)</label><input id="r-alerte-rad" type="number" step="0.5" value="${esc(s.alerte_debarquement_km || "3")}"></div>
           <div><label>Email à prévenir</label><input id="r-alerte-email" type="email" placeholder="vous@exemple.com" value="${esc(s.alerte_email || "")}"></div>
@@ -1610,7 +1610,7 @@
         ${state.telegram && state.telegram.configured ? `
         <div class="divider"></div>
         <label>Photos par Telegram</label>
-        <p class="hint">Lie ton compte pour envoyer tes photos de capture depuis le bateau (message au bot ou Mini App dédiée) — elles seront proposées lors de la prochaine saisie.</p>
+        <p class="hint">Lie ton compte pour envoyer tes photos de capture depuis le bateau (message au bot ou Mini App dédiée) - elles seront proposées lors de la prochaine saisie.</p>
         <div id="tg-box" class="info-badge">Chargement…</div>` : ""}
 
         <button class="btn" id="r-save">Enregistrer les réglages</button>

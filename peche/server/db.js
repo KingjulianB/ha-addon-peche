@@ -112,7 +112,7 @@ db.prepare(`UPDATE trips SET depart_date = date WHERE depart_date IS NULL`).run(
 db.prepare(`UPDATE trips SET arrivee_date = date WHERE arrivee_date IS NULL`).run();
 
 // ============================================================
-//  SOCLE MULTI-ENTREPRISES (SaaS) — Étape 1
+//  SOCLE MULTI-ENTREPRISES (SaaS) - Étape 1
 //  Chaque donnée appartient à une entreprise (tenant). L'isolation
 //  se fera en filtrant toujours par entreprise_id.
 // ============================================================
@@ -187,7 +187,7 @@ ensureColumn("expenses", "entreprise_id", "TEXT");
 ensureColumn("pannes", "entreprise_id", "TEXT");
 
 // Config NEMO par pirogue (gérée par le super-admin, voir server/secrets.js
-// pour le chiffrement de nemo_api_key_enc — jamais stockée en clair).
+// pour le chiffrement de nemo_api_key_enc - jamais stockée en clair).
 ensureColumn("pirogues", "nemo_api_url", "TEXT");
 ensureColumn("pirogues", "nemo_api_key_enc", "TEXT");
 ensureColumn("pirogues", "nemo_device_id", "TEXT");

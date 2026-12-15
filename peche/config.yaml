@@ -1,7 +1,7 @@
 name: Fisher Link
-version: "2.6.1"
+version: "2.6.2"
 slug: peche
-description: Fisher Link — journal de bord, traçabilité et gestion de pêche multi-entreprises
+description: Fisher Link - journal de bord, traçabilité et gestion de pêche multi-entreprises
 url: https://github.com/KingjulianB/ha-addon-peche
 arch:
   - aarch64

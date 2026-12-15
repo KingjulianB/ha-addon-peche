@@ -13,7 +13,7 @@ photos de cette espèce (format attendu par torchvision.datasets.ImageFolder) :
       ...
 
 Ceci entraîne uniquement le classifieur d'ESPÈCE. Le poids est géré
-séparément par un lookup (species_weights.json), pas par ce script —
+séparément par un lookup (species_weights.json), pas par ce script -
 voir README.md § Poids estimé.
 """
 
@@ -68,7 +68,7 @@ def main():
     opt = torch.optim.Adam(model.classifier.parameters(), lr=args.lr)
 
     # Classes très déséquilibrées (ex: dataset fusionné Gabon+Kaggle, de 19 à
-    # 300 photos selon la classe) — pondère la perte par l'inverse de la
+    # 300 photos selon la classe) - pondère la perte par l'inverse de la
     # fréquence de classe pour éviter que le modèle ignore les classes rares.
     counts = Counter(label for _, label in dataset.samples)
     class_weights = torch.tensor(
@@ -97,12 +97,12 @@ def main():
                 correct += (pred == targets).sum().item()
                 total += targets.size(0)
         acc = correct / total if total else 0.0
-        print(f"époque {epoch + 1}/{args.epochs} — perte {total_loss / len(train_ds):.4f} — précision val {acc:.2%}")
+        print(f"époque {epoch + 1}/{args.epochs} - perte {total_loss / len(train_ds):.4f} - précision val {acc:.2%}")
 
     torch.save(model.state_dict(), args.out)
     with open(args.labels, "w", encoding="utf-8") as f:
         json.dump(labels, f, ensure_ascii=False, indent=2)
-    print(f"Modèle sauvegardé : {args.out} ({len(labels)} espèces) — labels : {args.labels}")
+    print(f"Modèle sauvegardé : {args.out} ({len(labels)} espèces) - labels : {args.labels}")
 
 
 if __name__ == "__main__":

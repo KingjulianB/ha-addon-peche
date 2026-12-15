@@ -1,4 +1,4 @@
-# Pêche Port-Gentil — add-on Home Assistant
+# Pêche Port-Gentil - add-on Home Assistant
 
 Journal de bord électronique et suivi VMS pour la pêche artisanale, compatible
 avec la balise NEMO. Fonctionne comme add-on sur votre Home Assistant OS.

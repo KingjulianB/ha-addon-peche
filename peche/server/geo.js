@@ -29,7 +29,7 @@ export function trackDurationH(points) {
 /**
  * Décide s'il faut déclencher l'alerte "pirogue proche du débarquement"
  * (voir server/proximity-alert.js), à partir du dernier point connu et
- * de l'état précédent ("wasNear"). Pure — aucune I/O — pour rester
+ * de l'état précédent ("wasNear"). Pure - aucune I/O - pour rester
  * testable indépendamment de NEMO/du réseau/de la base de données.
  *
  * @param {{lat:number, lon:number, t?:string}|null} lastPoint

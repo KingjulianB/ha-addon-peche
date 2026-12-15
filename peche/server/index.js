@@ -285,7 +285,7 @@ app.post("/api/entreprises/:id/verifier", requireAuth, requireSuperAdmin, (req, 
 
 // Config NEMO par pirogue : une entreprise peut avoir plusieurs pirogues,
 // chacune avec sa propre balise. Géré uniquement par le super-admin (pas
-// l'admin de l'entreprise) — voir planning. La clé API n'est JAMAIS
+// l'admin de l'entreprise) - voir planning. La clé API n'est JAMAIS
 // renvoyée en clair au navigateur (nemo_api_key_set: bool à la place),
 // même logique que nemoConfigured()/{configured} pour /api/nemo/status.
 app.get("/api/entreprises/:id/pirogues", requireAuth, requireSuperAdmin, (req, res) => {
@@ -722,7 +722,7 @@ app.post("/api/identify-photo", requireAuth, async (req, res) => {
     res.json(r);
   } catch (e) { res.status(400).json({ error: e.message }); }
 });
-// Poids à partir d'une espèce + longueur mesurée (cm) — ex: app compagnon
+// Poids à partir d'une espèce + longueur mesurée (cm) - ex: app compagnon
 // avec mesure de profondeur (LiDAR/ToF), plus précis qu'un poids moyen.
 app.post("/api/estimate-weight", requireAuth, (req, res) => {
   try {
@@ -1041,7 +1041,7 @@ function deserTrip(r, withExpenses) {
     base.duree_jours = isNaN(ms) ? 1 : Math.max(1, Math.round(ms / 86400000) + 1);
   }
   if (withExpenses) {
-    // Dépenses liées (carburant, paye…) pour la marge nette — admin uniquement.
+    // Dépenses liées (carburant, paye…) pour la marge nette - admin uniquement.
     const exp = Expenses.byTrip.all(r.id, r.entreprise_id);
     base.depenses = exp.reduce((s, e) => s + (e.amount || 0), 0);
     base.depenses_detail = exp;
@@ -1051,15 +1051,15 @@ function deserTrip(r, withExpenses) {
 function safeParse(s, fb) { try { return JSON.parse(s); } catch { return fb; } }
 
 // Ne démarre le serveur que lancé directement (`node server/index.js`, ce
-// que fait run.sh) — jamais quand ce module est importé, ce qui permet aux
+// que fait run.sh) - jamais quand ce module est importé, ce qui permet aux
 // tests d'intégration (voir test/routes.test.js) d'utiliser `app` en process
 // et d'appeler app.listen() eux-mêmes, sur un port de leur choix.
 export default app;
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   app.listen(PORT, () => {
-    console.log(`\n  Pêche Port-Gentil — serveur démarré sur le port ${PORT}`);
+    console.log(`\n  Pêche Port-Gentil - serveur démarré sur le port ${PORT}`);
     console.log(`  Comptes : admin + pecheur (mots de passe définis dans la config)`);
     console.log(`  NEMO : ${nemoConfigured() ? "configuré" : "non configuré (import manuel)"}\n`);
-    startProximityWatcher(); // alerte "pirogue proche du débarquement" — no-op tant que NEMO n'est pas configuré
+    startProximityWatcher(); // alerte "pirogue proche du débarquement" - no-op tant que NEMO n'est pas configuré
   });
 }

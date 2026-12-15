@@ -3,7 +3,7 @@
 //  training_feedback) vers ml/data/<espèce>/, prêtes pour un
 //  réentraînement (voir ml/README.md).
 //
-//  Ne tourne PAS dans le serveur — script à lancer à la main, avec les
+//  Ne tourne PAS dans le serveur - script à lancer à la main, avec les
 //  mêmes variables d'environnement que le serveur (DB_PATH, NEXTCLOUD_*) :
 //
 //      DB_PATH=./data/peche.db node server/export-training-feedback.js
@@ -12,7 +12,7 @@
 //  pêcheur (texte libre) est comparée aux noms connus (nom_fr dans
 //  ml/species_weights.json, ou clé brute de ml/labels.json) pour
 //  déterminer le dossier data/<classe>/ cible. Ce qui ne correspond à
-//  aucune espèce connue est listé à part pour relecture manuelle —
+//  aucune espèce connue est listé à part pour relecture manuelle -
 //  jamais importé au hasard.
 // ============================================================
 

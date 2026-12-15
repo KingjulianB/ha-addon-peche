@@ -22,7 +22,7 @@ const server = createServer((req, res) => {
 
 // telegram.js lit les variables d'environnement au chargement du module (même
 // contrainte que nemo.test.js) : tout ce qui les fixe doit s'exécuter avant
-// l'import, en code de haut niveau réellement séquentiel — un before() ne
+// l'import, en code de haut niveau réellement séquentiel - un before() ne
 // convient pas ici, son callback ne s'exécute qu'après l'évaluation complète
 // de ce fichier (donc après l'import plus bas).
 const BOT_TOKEN = "123:test-token";

@@ -31,7 +31,7 @@ export PORT="3000"
 
 bashio::log.info "Démarrage de Fisher Link…"
 if bashio::config.is_empty 'smtp_host'; then
-  bashio::log.info "Emails : SMTP non configuré — liens de vérification fournis manuellement."
+  bashio::log.info "Emails : SMTP non configuré - liens de vérification fournis manuellement."
 else
   bashio::log.info "Emails : SMTP configuré."
 fi

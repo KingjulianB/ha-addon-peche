@@ -9,7 +9,7 @@
 //  Variables d'environnement (options de l'add-on) :
 //    SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD
 //    SMTP_FROM   (ex: "Fisher Link <inscription@peche.arxdomotica.com>")
-//    APP_BASE_URL (ex: https://peche.arxdomotica.com) — pour les liens
+//    APP_BASE_URL (ex: https://peche.arxdomotica.com) - pour les liens
 // ============================================================
 import nodemailer from "nodemailer";
 import { readFileSync, existsSync } from "node:fs";
@@ -48,7 +48,7 @@ export function verifyUrl(token) {
 
 /**
  * Envoie l'email de vérification. Renvoie { sent: bool, url }.
- * Si SMTP non configuré : { sent:false, url } — le lien est utilisable
+ * Si SMTP non configuré : { sent:false, url } - le lien est utilisable
  * manuellement par le super-admin.
  */
 export async function sendVerification(email, nomEntreprise, token) {
@@ -86,7 +86,7 @@ export async function sendVerification(email, nomEntreprise, token) {
       </div>`;
     await t.sendMail({
       from: FROM, to: email,
-      subject: "Fisher Link — Confirmez votre inscription",
+      subject: "Fisher Link - Confirmez votre inscription",
       text: `Bonjour,\n\nVous avez créé l'entreprise "${nomEntreprise}" sur Fisher Link.\n`
           + `Confirmez votre adresse en ouvrant ce lien :\n${url}\n\n`
           + `Si vous n'êtes pas à l'origine de cette inscription, ignorez cet email.`,
@@ -108,7 +108,7 @@ export function resetUrl(token) {
 
 /**
  * Envoie l'email de réinitialisation de mot de passe. Renvoie { sent: bool, url }.
- * Si SMTP non configuré : { sent:false, url } — le lien est utilisable
+ * Si SMTP non configuré : { sent:false, url } - le lien est utilisable
  * manuellement.
  */
 export async function sendPasswordReset(email, token) {
@@ -145,7 +145,7 @@ export async function sendPasswordReset(email, token) {
       </div>`;
     await t.sendMail({
       from: FROM, to: email,
-      subject: "Fisher Link — Réinitialisation de votre mot de passe",
+      subject: "Fisher Link - Réinitialisation de votre mot de passe",
       text: `Bonjour,\n\nVous avez demandé la réinitialisation du mot de passe de votre compte Fisher Link.\n`
           + `Choisissez un nouveau mot de passe en ouvrant ce lien (valable 1 heure) :\n${url}\n\n`
           + `Si vous n'êtes pas à l'origine de cette demande, ignorez cet email.`,
@@ -164,13 +164,13 @@ export async function sendPasswordReset(email, token) {
  * Envoie l'alerte "pirogue proche du débarquement" (voir
  * server/proximity-alert.js). Renvoie { sent: bool }.
  * Si SMTP non configuré : journalise seulement (pas de lien à fournir,
- * contrairement aux autres emails — rien à faire manuellement).
+ * contrairement aux autres emails - rien à faire manuellement).
  */
 export async function sendProximityAlert(to, { distanceKm, point }) {
   const distTxt = distanceKm != null ? `${distanceKm.toFixed(1)} km` : "position inconnue";
   const heure = point && point.t ? new Date(point.t).toLocaleString("fr-FR") : "";
   if (!smtpConfigured()) {
-    console.log(`[MAIL simulé] Pirogue proche du débarquement (${distTxt}${heure ? ", " + heure : ""}) — destinataire : ${to}`);
+    console.log(`[MAIL simulé] Pirogue proche du débarquement (${distTxt}${heure ? ", " + heure : ""}) - destinataire : ${to}`);
     return { sent: false };
   }
   try {
@@ -195,7 +195,7 @@ export async function sendProximityAlert(to, { distanceKm, point }) {
       </div>`;
     await t.sendMail({
       from: FROM, to,
-      subject: "Fisher Link — Pirogue proche du débarquement",
+      subject: "Fisher Link - Pirogue proche du débarquement",
       text: `La pirogue est repérée à environ ${distTxt} du point de débarquement${heure ? `, à ${heure}` : ""}.`,
       html, attachments,
       encoding: "utf-8",

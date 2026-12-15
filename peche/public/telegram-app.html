@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fisher Link — Photo</title>
+<title>Fisher Link - Photo</title>
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -149,8 +149,8 @@
       const pct = Math.round((r.confiance || 0) * 100);
       identifyResult.innerHTML =
         "Espèce détectée : <b>" + esc(r.especeFr || r.espece) + "</b> (confiance " + pct + "%)" +
-        (r.poidsEstimeKg != null ? " — poids estimé : <b>" + esc(r.poidsEstimeKg) + " kg</b> par poisson" : "") +
-        '<span class="caveat">Poids typique par espèce (pas mesuré sur la photo) — à ajuster au moment de la saisie.</span>';
+        (r.poidsEstimeKg != null ? " - poids estimé : <b>" + esc(r.poidsEstimeKg) + " kg</b> par poisson" : "") +
+        '<span class="caveat">Poids typique par espèce (pas mesuré sur la photo) - à ajuster au moment de la saisie.</span>';
     } catch (e) {
       identifyResult.textContent = e.message;
     } finally {

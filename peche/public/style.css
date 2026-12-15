@@ -5,7 +5,7 @@
   --paper:#f5f5f7; --paper-shade:#e8e8ed; --line:#d2d2d7; --line-strong:#b8b8bd;
   --lagoon:#0d5c4a; --lagoon-dk:#0a4a3b; --signal:#a8321e;
 
-  /* Nouveaux tokens (Phase 0) : rayons, ombres, easing. Additifs — rien ne
+  /* Nouveaux tokens (Phase 0) : rayons, ombres, easing. Additifs - rien ne
      les utilise encore hors des écrans retouchés en Phase 1. */
   --radius-sm:10px; --radius-md:14px; --radius-lg:20px; --radius-pill:999px;
   --shadow-sm:0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
@@ -24,7 +24,7 @@
   --shadow-lg:0 24px 60px rgba(0,0,0,.6), 0 8px 20px rgba(0,0,0,.4);
 }}
 /* Phase 4 : bascule manuelle clair/sombre (bouton "mode clair/sombre",
-   app.js applyTheme() pose data-theme sur <html>) — jusqu'ici seule
+   app.js applyTheme() pose data-theme sur <html>) - jusqu'ici seule
    prefers-color-scheme était câblée côté CSS, donc le bouton ne changeait
    rien visuellement. */
 :root[data-theme="dark"]{

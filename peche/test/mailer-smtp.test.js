@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:net";
 
 // Faux serveur SMTP minimal (sans dépendance) pour exercer réellement la
-// branche "SMTP configuré" de mailer.js — pas seulement le repli simulé.
+// branche "SMTP configuré" de mailer.js - pas seulement le repli simulé.
 // N'annonce pas AUTH : nodemailer n'authentifie alors pas, ce qui suffit à
 // dérouler tout le protocole jusqu'à l'envoi.
 let received = null;
@@ -66,8 +66,9 @@ describe("mailer.js (SMTP configuré, faux serveur local)", () => {
     // Les en-têtes (To, Subject) restent en clair ; le corps est encodé
     // (textEncoding: "base64" dans mailer.js), donc on ne cherche pas le
     // jeton en clair dans le message brut.
-    // "Subject" contient un tiret cadratin (non-ASCII) : nodemailer l'encode
-    // en RFC 2047 (=?UTF-8?B?...?=), donc on vérifie juste sa présence.
+    // "Subject" peut contenir des caractères non-ASCII (accents) que
+    // nodemailer encode en RFC 2047 (=?UTF-8?B?...?=), donc on vérifie
+    // juste sa présence.
     const headers = received.split(/\r\n\r\n/)[0];
     assert.match(headers, /To: .*nouveau@test\.local/i);
     assert.match(headers, /^Subject: /im);

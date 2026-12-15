@@ -2,9 +2,9 @@
 
 Ce dépôt est un **add-on Home Assistant**. Il fait tourner l'application de pêche
 (journal de bord + suivi VMS) directement sur votre machine Home Assistant, à côté
-de votre domotique — sans serveur payant.
+de votre domotique - sans serveur payant.
 
-## Étape 1 — Mettre ce dossier sur GitHub
+## Étape 1 - Mettre ce dossier sur GitHub
 
 Créez un dépôt GitHub (par exemple `ha-addon-peche`) et poussez-y le contenu du
 dossier `ha-addon` (celui qui contient `repository.yaml` et le sous-dossier `peche`).
@@ -22,14 +22,14 @@ ha-addon-peche/
     └── public/
 ```
 
-## Étape 2 — Ajouter le dépôt dans Home Assistant
+## Étape 2 - Ajouter le dépôt dans Home Assistant
 
 1. Dans Home Assistant : **Paramètres → Modules complémentaires → Boutique**.
 2. En haut à droite (menu ⋮) → **Dépôts**.
 3. Collez l'URL de votre dépôt GitHub, puis **Ajouter**.
 4. L'add-on « Pêche Port-Gentil » apparaît dans la liste. Cliquez dessus → **Installer**.
 
-## Étape 3 — Configurer et démarrer
+## Étape 3 - Configurer et démarrer
 
 1. Onglet **Configuration** : changez `app_password` (votre mot de passe d'accès).
    Laissez les champs NEMO vides pour l'instant.
@@ -37,7 +37,7 @@ ha-addon-peche/
    « Watchdog » pour qu'il redémarre tout seul.
 3. Testez en local : `http://IP-DE-VOTRE-HA:3000`
 
-## Étape 4 — Exposer via votre tunnel Cloudflare
+## Étape 4 - Exposer via votre tunnel Cloudflare
 
 Vous accédez déjà à Home Assistant par Cloudflare Tunnel. Ajoutez simplement une
 nouvelle règle pour l'application, sur son propre sous-domaine :

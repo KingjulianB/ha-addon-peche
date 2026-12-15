@@ -7,7 +7,7 @@
 //  est générée une seule fois puis persistée dans le même dossier que
 //  la base (donc /data en production, sauvegardé par HA comme le
 //  reste) : si ce fichier est perdu, les secrets déjà chiffrés
-//  deviennent illisibles — pas une perte critique, il suffit de les
+//  deviennent illisibles - pas une perte critique, il suffit de les
 //  ressaisir.
 // ============================================================
 import { randomBytes, createCipheriv, createDecipheriv } from "node:crypto";

@@ -34,7 +34,7 @@ async function mkcol(path) {
   const res = await fetch(`${davBase()}/${path.split("/").map(encodeURIComponent).join("/")}`, {
     method: "MKCOL", headers: { Authorization: authHeader() },
   });
-  // 201 créé, 405 existe déjà — les deux OK
+  // 201 créé, 405 existe déjà - les deux OK
   if (res.status !== 201 && res.status !== 405) throw new Error(`MKCOL ${path} → ${res.status}`);
 }
 // S'assure que le dossier (et ses parents) existent. Ex: "CarnetPeche/ent-123".
@@ -56,7 +56,7 @@ async function ensureFolder(subPath) {
  * @param {string} name  nom de fichier
  * @param {Buffer} buffer  contenu binaire
  * @param {string} mime  type MIME
- * @param {string} subFolder  sous-dossier (id entreprise) — isolation SaaS
+ * @param {string} subFolder  sous-dossier (id entreprise) - isolation SaaS
  * @returns {Promise<string>}  chemin distant relatif (FOLDER/sub/name)
  */
 export async function uploadPhoto(name, buffer, mime, subFolder) {

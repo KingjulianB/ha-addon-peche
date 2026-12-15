@@ -1,10 +1,10 @@
 """Complète le jeu de données d'entraînement avec des photos Wikimedia Commons.
 
-Source supplémentaire à ml/download_gbif.py (GBIF/iNaturalist) — voir
+Source supplémentaire à ml/download_gbif.py (GBIF/iNaturalist) - voir
 planning/discrepancies.md § Species Scope. Wikimedia Commons donne
 généralement moins de volume par espèce que GBIF pour ces poissons
 ouest-africains, mais des licences souvent plus permissives (CC0,
-domaine public, CC BY, en plus de CC BY-SA) — toutes les licences
+domaine public, CC BY, en plus de CC BY-SA) - toutes les licences
 Commons exigent au moins l'attribution, jamais "tous droits réservés"
 (Commons n'héberge que du contenu librement réutilisable).
 
@@ -32,7 +32,7 @@ import urllib.request
 API = "https://commons.wikimedia.org/w/api.php"
 REQUEST_DELAY_S = 1.5
 
-# Mêmes classes que download_gbif.py (SPECIES_QUERIES) — catégories
+# Mêmes classes que download_gbif.py (SPECIES_QUERIES) - catégories
 # Wikimedia Commons interrogées par espèce/genre. Une catégorie absente
 # ou vide sur Commons renvoie simplement 0 résultat, pas une erreur.
 SPECIES_QUERIES = {
@@ -74,7 +74,7 @@ def category_files(category_name):
         # un entraînement en 224x224, et surtout ce que Wikimedia demande
         # explicitement d'utiliser pour un accès automatisé en volume (leur
         # API d'origine renvoie un 429 "please ... use thumbnail images" sinon
-        # — voir planning/discrepancies.md).
+        # - voir planning/discrepancies.md).
         "iiurlwidth": 400,
         "format": "json",
     }
@@ -189,7 +189,7 @@ def main():
 
     if not args.dry_run:
         print(f"\nTotal téléchargé : {total} images dans {args.out}/ (ajoutées aux photos GBIF existantes)")
-        print("Licences variées (CC0, domaine public, CC BY, CC BY-SA) — voir attribution_wikimedia.json par espèce, "
+        print("Licences variées (CC0, domaine public, CC BY, CC BY-SA) - voir attribution_wikimedia.json par espèce, "
               "attribution requise dans tous les cas.")
 
 

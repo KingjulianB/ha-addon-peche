@@ -3,16 +3,16 @@ gabonaises depuis le dataset Kaggle "Global Fish Species Image Dataset
 (iNaturalist)" (`chandavandann/global-fish-species-image-dataset-inaturalist`).
 
 Contexte : voir planning/discrepancies.md § Merge Kaggle + Gabon
-datasets — après la fusion avec les 9 espèces génériques Kaggle
+datasets - après la fusion avec les 9 espèces génériques Kaggle
 (download_kaggle.py), quatre classes gabonaises étaient encore assez
 fines (Carangue, Bar barracuda, Thiof/Mérou, Carpe rouge/Pagre). Ce
 dataset (déjà republié sur Kaggle depuis des observations iNaturalist,
 même source que download_gbif.py) contient quelques espèces
-atlantiques proches ou identiques à nos espèces cibles — bien mieux
+atlantiques proches ou identiques à nos espèces cibles - bien mieux
 assorties géographiquement que le dataset Kaggle générique
 ("A Large Scale Fish Dataset", espèces méditerranéennes/turques
 d'élevage) ou que "Fish Species Image Data" (Fish4Knowledge, poissons
-de récif Indo-Pacifique, écarté — voir discrepancies.md).
+de récif Indo-Pacifique, écarté - voir discrepancies.md).
 
 Ne couvre PAS les 4 classes gabonaises les plus fines (Capitaine,
 Ethmalose, Otolithe sénégalais, Mâchoiron) : aucune espèce du dataset

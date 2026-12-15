@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 // Aucune variable NEMO_* définie : c'est l'état par défaut de la plupart des
 // installations (balise VMS non câblée). Fichier séparé de nemo.test.js car
 // les variables d'environnement sont lues une seule fois, au chargement du
-// module — impossible de tester les deux états dans le même process.
+// module - impossible de tester les deux états dans le même process.
 delete process.env.NEMO_API_URL;
 delete process.env.NEMO_API_KEY;
 delete process.env.NEMO_DEVICE_ID;

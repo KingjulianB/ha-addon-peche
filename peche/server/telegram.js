@@ -1,5 +1,5 @@
 // ============================================================
-//  Intégration Telegram — un pêcheur envoie ses photos de capture
+//  Intégration Telegram - un pêcheur envoie ses photos de capture
 //  au bot pendant la sortie ; elles apparaissent ensuite comme
 //  suggestions dans le formulaire de saisie une fois à quai (voir
 //  §TELEGRAM dans server/index.js pour le webhook et le rattachement).
@@ -23,7 +23,7 @@ const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || "";
 const BOT_USERNAME = process.env.TELEGRAM_BOT_USERNAME || "";
 export const WEBHOOK_SECRET = process.env.TELEGRAM_WEBHOOK_SECRET || "";
 // Surchageable en test pour pointer vers un faux serveur HTTP local,
-// comme NEXTCLOUD_URL dans nextcloud.js — jamais changé en production.
+// comme NEXTCLOUD_URL dans nextcloud.js - jamais changé en production.
 const API_BASE = process.env.TELEGRAM_API_BASE || "https://api.telegram.org";
 const API = `${API_BASE}/bot${BOT_TOKEN}`;
 

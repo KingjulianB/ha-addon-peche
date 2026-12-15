@@ -76,7 +76,7 @@ describe("isolation multi-tenant : Expenses.byTrip", () => {
     // Dépense fabriquée par l'entreprise B mais pointant sur la sortie de A
     // (c'est exactement le scénario corrigé côté API : POST /api/expenses
     // valide maintenant que trip_id appartient à la même entreprise avant
-    // d'accepter la donnée — ce test protège la requête elle-même en
+    // d'accepter la donnée - ce test protège la requête elle-même en
     // défense en profondeur).
     Expenses.insert.run({
       id: randomUUID(), date: "2026-01-01", type: "autre", label: "intruse",

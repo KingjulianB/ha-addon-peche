@@ -15,7 +15,7 @@ describe("nemo.js", () => {
   });
 
   test("fetchNemoTrack() n'est pas encore implémentée : rejette explicitement", async () => {
-    // La fonction est un point de branchement en attente de la doc CLS —
+    // La fonction est un point de branchement en attente de la doc CLS -
     // même configurée, elle doit échouer proprement (pas planter le serveur,
     // voir server/proximity-alert.js qui journalise cette erreur en warning).
     await assert.rejects(() => fetchNemoTrack("2026-01-01", "2026-01-02"), /à compléter/i);

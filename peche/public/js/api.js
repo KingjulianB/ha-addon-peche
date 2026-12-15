@@ -1,9 +1,9 @@
-// Client API — authentification par jeton (en-tête Authorization) ET cookie.
+// Client API - authentification par jeton (en-tête Authorization) ET cookie.
 // Le jeton en en-tête garantit le fonctionnement même derrière un proxy
 // (Cloudflare) où le cookie pourrait ne pas être conservé.
 const API = (() => {
   // Stockage résistant : localStorage si possible, sinon repli en mémoire.
-  // Safari iPhone (nav. privée / anti-traçage) peut bloquer le stockage —
+  // Safari iPhone (nav. privée / anti-traçage) peut bloquer le stockage -
   // dans ce cas on garde le jeton en mémoire pour la durée de la session.
   const store = (() => {
     let mem = "";

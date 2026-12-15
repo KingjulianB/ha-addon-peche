@@ -39,7 +39,7 @@ def main():
         dynamo=False,  # exporteur historique : garde les poids dans UN SEUL fichier
                        # .onnx (le nouvel exporteur "dynamo" les externalise par
                        # défaut dans un fichier .onnx.data séparé, facile à oublier
-                       # de télécharger — server/fishid.js n'attend qu'un seul fichier)
+                       # de télécharger - server/fishid.js n'attend qu'un seul fichier)
     )
     print(f"Exporté : {args.out}")
 

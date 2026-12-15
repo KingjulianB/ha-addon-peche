@@ -6,7 +6,7 @@ import { join } from "node:path";
 
 // Tests d'intégration : on démarre le VRAI serveur Express (server/index.js,
 // export par défaut `app`, écoute gardée par un contrôle "exécuté en script
-// direct" — voir en bas de ce fichier) en process, sur une base SQLite
+// direct" - voir en bas de ce fichier) en process, sur une base SQLite
 // temporaire, et on l'interroge en HTTP comme le ferait le frontend. Zéro
 // mock des routes : c'est l'app réelle, juste sur un port de test.
 const tmpDir = mkdtempSync(join(tmpdir(), "peche-routes-test-"));
@@ -53,7 +53,7 @@ async function api(method, path, { token, body } = {}) {
 }
 
 // État partagé entre les tests, construit progressivement (inscription,
-// vérification, connexions...) — reflète un vrai scénario multi-entreprises.
+// vérification, connexions...) - reflète un vrai scénario multi-entreprises.
 const ctx = {};
 
 describe("authentification", () => {

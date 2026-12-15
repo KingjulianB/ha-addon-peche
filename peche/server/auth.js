@@ -51,7 +51,7 @@ export function getPhotoSession(token) {
 
 // --- Sessions en mémoire (token -> {username, role}) ---
 // Suffisant pour un usage à 2 comptes. Les sessions repartent à zéro si
-// l'add-on redémarre (il faudra se reconnecter) — acceptable ici.
+// l'add-on redémarre (il faudra se reconnecter) - acceptable ici.
 const sessions = new Map();
 
 export function createSession(user) {

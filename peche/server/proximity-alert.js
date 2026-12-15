@@ -4,10 +4,10 @@
 // Sonde périodiquement la balise NEMO (voir nemo.js) et envoie un
 // email dès que la pirogue entre dans le rayon "proche du
 // débarquement" (réglages : alerte_debarquement_km, autour du centre
-// de la zone de pêche zone_lat/zone_lon) — plus petit que zone_radius,
+// de la zone de pêche zone_lat/zone_lon) - plus petit que zone_radius,
 // qui couvre toute la zone de pêche.
 //
-// Ne fait RIEN tant que NEMO n'est pas configuré (nemoConfigured()) —
+// Ne fait RIEN tant que NEMO n'est pas configuré (nemoConfigured()) -
 // et échouera silencieusement (juste un avertissement journalisé) tant
 // que fetchNemoTrack() n'est pas complété avec la vraie API CLS (voir
 // nemo.js) : c'est le même blocage que la synchro NEMO manuelle, pas
@@ -44,7 +44,7 @@ async function tick() {
 
     const to = (settings.alerte_email || "").trim();
     if (!to) {
-      console.log(`[alerte proximité] pirogue à ${distanceKm.toFixed(1)} km du débarquement — aucun "alerte_email" renseigné dans les réglages, email non envoyé.`);
+      console.log(`[alerte proximité] pirogue à ${distanceKm.toFixed(1)} km du débarquement - aucun "alerte_email" renseigné dans les réglages, email non envoyé.`);
       return;
     }
     await sendProximityAlert(to, { distanceKm, point: lastPoint });

@@ -1,13 +1,13 @@
 """Télécharge des photos d'entraînement pour le classifieur Gabon depuis GBIF.
 
-Contexte : voir planning/discrepancies.md § "Species Scope — revised to
-Gabon-specific" — aucun dataset "Golfe de Guinée" tout prêt n'existe ;
+Contexte : voir planning/discrepancies.md § "Species Scope - revised to
+Gabon-specific" - aucun dataset "Golfe de Guinée" tout prêt n'existe ;
 GBIF (qui agrège surtout des observations iNaturalist) est la source
-retenue. Licence : majoritairement CC BY-NC — utilisation acceptée pour
+retenue. Licence : majoritairement CC BY-NC - utilisation acceptée pour
 l'instant (usage interne/gratuit), voir planning/project_log.md #14.
 **CC BY-NC exige l'attribution** : ce script écrit un fichier
 `attribution.json` par espèce avec auteur/licence/source de chaque
-photo téléchargée — à conserver, ne pas supprimer.
+photo téléchargée - à conserver, ne pas supprimer.
 
 Usage :
 
@@ -16,10 +16,10 @@ Usage :
 Produit `data/<espèce>/*.jpg` + `data/<espèce>/attribution.json`, au
 format attendu par train.py (torchvision ImageFolder : un sous-dossier
 par classe). Les noms de sous-dossiers (français) deviennent les
-classes du modèle — ce sont ces mêmes noms qui doivent être utilisés
+classes du modèle - ce sont ces mêmes noms qui doivent être utilisés
 comme clés dans ml/species_weights.json.
 
-Ne dépend que de la bibliothèque standard (urllib) — aucune
+Ne dépend que de la bibliothèque standard (urllib) - aucune
 installation supplémentaire nécessaire au-delà de ce que train.py
 requiert déjà.
 """
@@ -39,7 +39,7 @@ REQUEST_DELAY_S = 0.3  # courtoisie envers l'API GBIF (pas de clé/quota connu)
 # Espèce affichée (= nom de classe du modèle, = clé attendue dans
 # species_weights.json) -> liste de noms scientifiques interrogés sur
 # GBIF. Certains genres (Pagrus, Caranx) renvoient 0 résultat en
-# recherche par genre nu sur GBIF (voir discrepancies.md) — on
+# recherche par genre nu sur GBIF (voir discrepancies.md) - on
 # interroge donc les espèces précises trouvées à la place.
 SPECIES_QUERIES = {
     "Ethmalose": ["Ethmalosa fimbriata"],
@@ -169,7 +169,7 @@ def main():
 
     if not args.dry_run:
         print(f"\nTotal téléchargé : {total_downloaded} images dans {args.out}/")
-        print("Rappel licence : majoritairement CC BY-NC (voir attribution.json par espèce) — "
+        print("Rappel licence : majoritairement CC BY-NC (voir attribution.json par espèce) - "
               "usage interne/gratuit pour l'instant, à revoir avant toute commercialisation "
               "(planning/project_log.md #14).")
 

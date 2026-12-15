@@ -3,7 +3,7 @@ l'ajoute à data/ (mêmes dossiers data/<espèce>/ que download_gbif.py et
 download_wikimedia.py) pour produire le modèle fusionné Gabon + générique.
 
 Contexte : voir planning/discrepancies.md § "Merge Kaggle + Gabon
-datasets" — le modèle Gabon-only (12 espèces) confondait des espèces
+datasets" - le modèle Gabon-only (12 espèces) confondait des espèces
 absentes de son périmètre avec les classes existantes ; plutôt que
 d'exclure ces espèces, elles sont réintégrées comme classes à part
 entière (dataset original utilisé par le tout premier modèle, voir
@@ -19,14 +19,14 @@ Usage :
 
 Le zip source (crowww/a-large-scale-fish-dataset, CC BY 4.0, ~3.5 Go)
 contient pour chaque espèce un dossier de vraies photos ET un dossier
-"<espèce> GT" de masques de segmentation (noir/blanc, PAS des photos) —
+"<espèce> GT" de masques de segmentation (noir/blanc, PAS des photos) -
 ce script ne prend que les vraies photos. Il contient aussi un dossier
 racine "NA_Fish_Dataset" parasite (sous-échantillon dupliqué, voir
 planning/project_log.md #3) qui est ignoré.
 
 Chaque classe du zip (1000 photos) est plafonnée à `--max-per-species`
 (défaut 300) : les 12 classes gabonaises n'ont que 19 à 132 photos
-(GBIF/Wikimedia, voir download_gbif.py/download_wikimedia.py) — garder
+(GBIF/Wikimedia, voir download_gbif.py/download_wikimedia.py) - garder
 1000 photos/classe pour les 9 classes génériques écraserait
 l'entraînement sous ce déséquilibre bien au-delà de ce que la
 pondération de perte (voir train.py) peut compenser raisonnablement, et
@@ -100,7 +100,7 @@ def main():
                 "kaggle_class": kaggle_name,
                 "license": "CC BY 4.0",
                 "url": f"https://www.kaggle.com/datasets/{KAGGLE_DATASET}",
-                "note": "Photos studio/marché (fond uniforme), pas des captures réelles du Gabon — voir caveat domain-shift dans planning/discrepancies.md",
+                "note": "Photos studio/marché (fond uniforme), pas des captures réelles du Gabon - voir caveat domain-shift dans planning/discrepancies.md",
             }, f, ensure_ascii=False, indent=2)
         print(f"{kaggle_name} -> {args.out}/{fr_name}: {len(members)} photo(s)")
 

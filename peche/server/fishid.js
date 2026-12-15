@@ -3,7 +3,7 @@
 // ============================================================
 // Reconnaissance d'espèce (et estimation de poids) à partir d'une photo,
 // via un modèle de réseau de neurones entraîné séparément puis exporté
-// au format ONNX — voir ml/README.md pour l'entraînement.
+// au format ONNX - voir ml/README.md pour l'entraînement.
 //
 // Fonctionnalité OPTIONNELLE, désactivée proprement tant qu'aucun
 // modèle n'est présent : la saisie manuelle des captures continue de
@@ -56,7 +56,7 @@ function loadWeights() {
 async function loadModel() {
   if (session) return session;
   // Backend WASM (pas de binding natif) : évite le souci de compatibilité
-  // glibc/musl d'onnxruntime-node sur l'image Docker Alpine de l'add-on —
+  // glibc/musl d'onnxruntime-node sur l'image Docker Alpine de l'add-on -
   // voir planning/discrepancies.md § ML runtime vs. Alpine Docker base image.
   const ort = await import("onnxruntime-web");
   session = await ort.InferenceSession.create(MODEL_PATH, { executionProviders: ["wasm"] });
@@ -67,7 +67,7 @@ async function loadModel() {
 
 // Convertit une photo (data URL) en tenseur CHW/RGB normalisé [0,1],
 // même prétraitement que ml/train.py (Resize + ToTensor, sans normalisation
-// par moyenne/écart-type — à garder synchronisé si train.py change).
+// par moyenne/écart-type - à garder synchronisé si train.py change).
 async function preprocess(dataUrl) {
   const { Jimp } = await import("jimp");
   const base64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : dataUrl;
@@ -97,7 +97,7 @@ function softmaxConfidence(logits, bestIdx) {
  * Identifie l'espèce et estime le poids à partir d'une photo (data URL).
  * L'estimation de poids n'est PAS une mesure : sans repère d'échelle
  * dans la photo, c'est un poids typique par espèce (species_weights.json)
- * — à toujours présenter au pêcheur comme une estimation à confirmer,
+ * - à toujours présenter au pêcheur comme une estimation à confirmer,
  * jamais comme une valeur mesurée (voir planning/agreed-workflow.md).
  *
  * @param {string} dataUrl
@@ -138,7 +138,7 @@ export async function identifyPhoto(dataUrl) {
  * espèce dans species_weights.json). Bien plus précis qu'un poids
  * moyen par espèce (identifyPhoto()) SI la longueur est mesurée
  * correctement (ex: app compagnon avec LiDAR/profondeur) et si les
- * coefficients a/b sont fiables pour l'espèce — voir l'avertissement
+ * coefficients a/b sont fiables pour l'espèce - voir l'avertissement
  * dans species_weights.json : les valeurs actuelles sont des valeurs
  * de départ non vérifiées auprès de FishBase espèce par espèce, pas
  * une donnée scientifique validée.
