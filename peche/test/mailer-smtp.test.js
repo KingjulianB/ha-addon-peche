@@ -1,4 +1,4 @@
-import { test, describe, before, after } from "node:test";
+import { test, describe, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:net";
 
@@ -38,15 +38,17 @@ const server = createServer((socket) => {
   });
 });
 
-before(async () => {
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  process.env.SMTP_HOST = "127.0.0.1";
-  process.env.SMTP_PORT = String(server.address().port);
-  process.env.SMTP_USER = "user-test";
-  process.env.SMTP_PASSWORD = "pass-test";
-  process.env.SMTP_FROM = "Fisher Link <no-reply@test.local>";
-  process.env.APP_BASE_URL = "https://peche.example.com";
-});
+// mailer.js lit sa configuration au chargement du module : le serveur et les
+// variables d'environnement doivent donc être prêts AVANT l'import ci-dessous.
+// (Un before() de premier niveau ne le garantit pas : selon la version de
+// Node, il s'exécute avant ou après l'évaluation du fichier.)
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+process.env.SMTP_HOST = "127.0.0.1";
+process.env.SMTP_PORT = String(server.address().port);
+process.env.SMTP_USER = "user-test";
+process.env.SMTP_PASSWORD = "pass-test";
+process.env.SMTP_FROM = "Fisher Link <no-reply@test.local>";
+process.env.APP_BASE_URL = "https://peche.example.com";
 after(() => server.close());
 
 const { smtpConfigured, sendVerification, verifyUrl } = await import("../server/mailer.js");

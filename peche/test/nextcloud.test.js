@@ -1,4 +1,4 @@
-import { test, describe, before, after, beforeEach } from "node:test";
+import { test, describe, after, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 
@@ -19,15 +19,16 @@ const server = createServer((req, res) => {
   });
 });
 
-let baseUrl;
-before(async () => {
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  baseUrl = `http://127.0.0.1:${server.address().port}`;
-  process.env.NEXTCLOUD_URL = baseUrl;
-  process.env.NEXTCLOUD_USER = "user-test";
-  process.env.NEXTCLOUD_PASSWORD = "pass-test";
-  process.env.NEXTCLOUD_FOLDER = "CarnetTest";
-});
+// nextcloud.js lit sa configuration au chargement du module : le serveur et
+// les variables d'environnement doivent donc être prêts AVANT l'import
+// ci-dessous. (Un before() de premier niveau ne le garantit pas : selon la
+// version de Node, il s'exécute avant ou après l'évaluation du fichier.)
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const baseUrl = `http://127.0.0.1:${server.address().port}`;
+process.env.NEXTCLOUD_URL = baseUrl;
+process.env.NEXTCLOUD_USER = "user-test";
+process.env.NEXTCLOUD_PASSWORD = "pass-test";
+process.env.NEXTCLOUD_FOLDER = "CarnetTest";
 after(() => server.close());
 beforeEach(() => { receivedRequests.length = 0; nextResponses = []; });
 
